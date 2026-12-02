@@ -9,44 +9,49 @@ redirect_from:
 
 Email: [mrm6464@psu.edu](mailto:mrm6464@psu.edu) · [LinkedIn](https://linkedin.com/in/mollyrmcdonough)
 
+[Download my full CV (PDF)]({{ '/files/CV_Molly_McDonough.pdf' | relative_url }}){: .btn .btn--primary}
+
 My [publications]({{ '/publications/' | relative_url }}), [talks and presentations]({{ '/talks/' | relative_url }}), and [teaching and mentoring]({{ '/teaching/' | relative_url }}) are listed on their own pages.
+
+## Summary
+
+Materials scientist (Ph.D. expected March 2027) with 5+ years of experience with thin film semiconductor R&D at Penn State, Sandia National Laboratories, and Air Force Research Lab. Conducted growth and characterization of 300+ III-V semiconductor thin film samples, developed processes for synthesis of 4+ new materials, and implemented AI-agent driven design of experiments to rapidly optimize synthesis conditions. Experienced in UHV tool maintenance, thin film metrology and process documentation.
 
 ## Education
 
-**Pennsylvania State University**, 2022 – (Expected) 2027
+**Pennsylvania State University**, 2022 – (Expected) March 2027
 Ph.D. Materials Science and Engineering. GPA: 3.70
 
 **Suffolk University**, Conferred December 2020
 Bachelor of Science, Physics, *Cum Laude*. Minor: Pure Mathematics. GPA: 3.65
 
-## Skills
+## Technical Skills
 
-* **Research:** Molecular beam epitaxy, thin film synthesis, X-ray diffraction, atomic force microscopy, electron microscopy, optical characterization, electrical characterization, optoelectronics
-* **Professional:** Project management, technical writing, strategic planning, mentorship and teaching
-* **Programming:** Python, MATLAB, nextNano, LabView, Mathematica, C/C++, C#
-* **Tools:** Microsoft Office, Word, PowerPoint, Excel, Outlook, Teams, SharePoint, OneNote; Asana, Trello, Notion
+* **Deposition Techniques:** Physical vapor deposition (PVD), molecular beam epitaxy (MBE), III-V epitaxial growth, self-assembled quantum dot growth, UHV maintenance (leak checks, troubleshooting, cell repairs, bakeouts)
+* **Materials Characterization:** XRD/XRR, AFM, SEM (Thermo Fisher), Fourier-transform infrared spectroscopy (FTIR), photoluminescence, photoreflectance, optoelectronic and electrical device characterization
+* **Data Analysis & Software:** Python, MATLAB, LabVIEW, Mathematica, C/C++, nextnano; instrument automation; AI-agent-driven experimental design
+* **Operations:** Design of experiments, process window development, troubleshooting and root-cause analysis, SOP/best-known-method writing, 5S, lab sustainability
 
 ## Research and Professional Experience
 
 **Ph.D. Graduate Research Assistant**, May 2023 – Present
-Materials Research Institute, Pennsylvania State University
+Department of Materials Science and Engineering, Pennsylvania State University. Advisor: Dr. Stephanie Law
 
-* Leveraging Bayesian optimization and agentic experimental design to synthesize novel semiconductor quantum dot emitters
-* Using molecular beam epitaxy (MBE) to synthesize novel thin film materials for infrared sensing
-* Using a variety of characterization techniques including x-ray diffraction, x-ray reflectivity, atomic force microscopy, scanning electron microscopy, and photoluminescence to characterize thin film materials
-* Developing standard operating procedures for laboratory equipment and instituting data management processes to ensure the lab is operating safely, efficiently, and ethically
-* Collaborating with cross-disciplinary teams from universities and national labs around the world on large-scale research programs
+* Grew and characterized 300+ epitaxial films and heterostructures on a Veeco III-V MBE system, including developing new-to-the-lab synthesis processes for InBi, epitaxial aluminum, InSb and InGaSb quantum dots
+* Led agentic design of experiments campaign to optimize 7 growth parameters simultaneously for quantum dot emitters; reached target emission wavelength in 12 samples and covered parameter space with 30% fewer experiments than expected with traditional approach, presented at AVS 2026 (JVST highlighted talk)
+* Utilized XRD/XRR, AFM, SEM, photoluminescence, and Hall effect measurements to track reproducibility of growth over time
+* Maintained and repaired Veeco GenXplor MBE system, diagnosing and resolving vacuum leaks, effusion cell failures, source refills and bakeouts to restore tool uptime
+* Wrote 30+ standard operating procedures (SOPs) and data management procedures; led laboratory in pursuit of 5S certification and My Green Lab certification
+* Coordinated research with 5+ internal collaborators, 3+ external collaborators across academia and national laboratories; mentored 7 undergraduate students in laboratory research
 
 **Graduate Research Fellow**, May 2025 – August 2025
-University Research Association at Sandia National Laboratories, III-V Microelectronics
+Sandia National Laboratories (University Research Association). Advisor: Dr. Aaron Muhowski
 
-* Built a photoreflectance setup to measure photoreflectance of thin film semiconductor materials and devices
-* Developed Python modules for acquiring photoreflectance measurements of semiconductor materials
-* Modeled photoreflectance data to determine light-hole/heavy-hole splitting in photocathode devices
-* Measured and characterized emission of semiconductors using photoluminescence
+* Designed and built the group's first photoreflectance measurement system for thin film semiconductors and devices, including developing a Python (PyVISA) based instrument control and data acquisition software
+* Measured and modeled 10+ strain-compensated GaAs/GaAsP superlattice samples to extract light-hole/heavy-hole splitting to benchmark existing photocathode designs and improve future designs
 
 **Ph.D. Graduate Research Assistant**, January 2023 – May 2023
-Department of Physics, Pennsylvania State University
+Department of Physics, Pennsylvania State University. Advisor: Dr. Nitin Samarth
 
 * Synthesized iron selenide alloys via molecular beam epitaxy (MBE) to further understand the mechanisms behind the unconventional superconductivity in these alloy systems
 * Developed a Python package to analyze materials characterization data of thin-film materials
@@ -54,26 +59,25 @@ Department of Physics, Pennsylvania State University
 **Associate Research Physicist**, February 2021 – July 2022
 Air Force Research Laboratory, LiDAR Technology Branch
 
-* Developed a technology computer-aided design (TCAD) program in MATLAB to model performance parameters of avalanche photodiodes and used it for risk-reduction in ongoing programs
-* Served as a subject matter expert on a contracting portfolio valued up to $20 million for research programs related to avalanche photodiodes (APDs) and read-out integrated circuits (ROICs)
-* Characterized optoelectronic devices, and packaged arrays for deployment in LiDAR camera systems
-* Awarded Special Acts and Service Award at the Directorate Level in recognition of the cross-functional impact of my research
+* Developed a MATLAB based technology computer-aided design (TCAD) program to model performance of avalanche photodiodes, utilized by two branches at AFRL for risk reduction on active contractor programs
+* Served as a subject matter expert on $20+ million contracting portfolio comprised of 5+ contract teams focused on development of avalanche photodiodes, read-out integrated circuits and field programmable gate arrays
+* Characterized 50+ optoelectronic devices and packaged focal plane arrays for deployment in LiDAR camera systems
 
 **Project Lead**, September 2021 – July 2022
 Air Force Research Laboratory, Transformational Capabilities Office (TCO)
 
-* Managed three contractor teams in a collaborative program between AFRL and AFWERX to design and acquire state-of-the-art high-speed vertical take-off and landing aircraft valued at up to $2 million
-* Facilitated weekly meetings with contractors, ensuring teams remained on schedule and within budget and deliverables met stakeholder success criteria
+* Managed 3 contractor teams in designing state-of-the-art high-speed vertical take-off and landing aircraft; program valued up to $2 million
+* Ran weekly technical review meetings to ensure contractor teams were on schedule, budget and aligned with stakeholder success requirements; program met milestones and one contractor progressed to Phase II
 
 **Undergraduate Research Assistant**, January 2020 – January 2021
-Massachusetts Institute of Technology
+Massachusetts Institute of Technology. Advisor: Dr. Riccardo Comin
 
 * Used Raman spectroscopy, MOKE, cryo-strain cells, and diamond anvil cells (DAC) to measure and analyze properties of 2D magnetic materials and heterostructures grown via MOCVD
 * Designed a Monte Carlo Metropolis algorithm in MATLAB to predict phase transitions and states of 2D magnetic and ferromagnetic materials
 * Implemented computer vision machine learning to automate the process of finding and identifying monolayer, bilayer, and trilayer material samples in optical microscopy
 
 **Undergraduate Research Assistant**, September 2018 – October 2019
-Suffolk University
+Suffolk University. Advisor: Dr. Walter Johnson
 
 * Developed virtual-reality game applications using C# and Unity to teach students fundamental physics and chemistry concepts
 * Led lab sessions and seminars for students and faculty to learn how to use augmented and virtual reality equipment
@@ -86,7 +90,7 @@ Center for Learning and Academic Success, Suffolk University
 * Completed training, support, and mentoring for CRLA Tutor Certification
 
 **NSF Physics Research Experience for Undergraduates (REU) Participant**, May 2019 – August 2019
-Pennsylvania State University
+Pennsylvania State University. Advisor: Dr. Nitin Samarth
 
 * Used ellipsometry to develop a model for in-situ thickness characterization of topological materials grown via MBE
 * Used atomic force microscopy (AFM) and X-ray diffraction (XRD) to characterize properties of thin film materials
@@ -112,6 +116,7 @@ Pennsylvania State University
 
 * MyGreenLab Sustainable Laboratory Lead, Pennsylvania State University (2025 - Present)
 * 5S Laboratory Coordinator and 5S Committee Member, Materials Research Institute, Pennsylvania State University (2023 - Present)
+* Moderator, 72nd Annual American Vacuum Society Conference (2026)
 * Co-Chair, Executive Planning Committee, 2025 Sigma Pi Sigma Physics & Astronomy Congress, Society of Physics Students (2021 – 2026)
 * Vice President, Physics and Astronomy for Women+, Pennsylvania State University (2024 – 2026)
 * Ambassador, Department of Materials Science and Engineering, Pennsylvania State University (2024 – 2025)

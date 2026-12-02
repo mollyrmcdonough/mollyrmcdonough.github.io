@@ -12,7 +12,7 @@ title: "Molly McDonough"
 title_separator: "-"
 name: &name "Molly McDonough"
 description: &description "Molly McDonough's personal website"
-url: https://mollyrmcdonough.tech/ # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url: https://mollyrmcdonough.tech # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl: "" # the subpath of your site, e.g. "/blog"
 repository: "mollyrmcdonough/mollyrmcdonough.github.io"
 
