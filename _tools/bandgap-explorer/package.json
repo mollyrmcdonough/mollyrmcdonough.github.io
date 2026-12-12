@@ -1,0 +1,17 @@
+{
+  "name": "bandgap-explorer",
+  "version": "1.0.0",
+  "description": "Interactive III-V band gap vs lattice constant chart",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "tsc && esbuild src/main.ts --bundle --minify --format=iife --global-name=BandgapExplorer --outfile=dist/bandgap-explorer.js && cp src/bandgap-explorer.css dist/",
+    "site": "npm run build && node -e \"const f=require('fs');f.copyFileSync('dist/bandgap-explorer.js','../../assets/js/bandgap-explorer.js');f.copyFileSync('dist/bandgap-explorer.css','../../assets/css/bandgap-explorer.css')\"",
+    "dev": "esbuild src/main.ts --bundle --format=iife --outfile=dist/bandgap-explorer.js --watch --servedir=."
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

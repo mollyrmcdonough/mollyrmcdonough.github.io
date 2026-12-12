@@ -1,0 +1,19 @@
+---
+layout: archive
+title: "Band Gap Explorer"
+permalink: /resources/bandgap-explorer/
+author_profile: false
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/bandgap-explorer.css' | relative_url }}" />
+<style>
+  /* This page only: no author sidebar, so let the chart use the full content width
+     instead of the theme's sidebar-offset archive column (same as the MBE map page). */
+  #main .archive { float: none; width: 100%; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+</style>
+
+<p><a href="{{ '/resources/' | relative_url }}">&larr; All resources</a></p>
+
+<div data-bandgap-explorer></div>
+
+<script src="{{ '/assets/js/bandgap-explorer.js' | relative_url }}" defer></script>

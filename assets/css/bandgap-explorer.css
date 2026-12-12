@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Band-gap explorer
+   THEME: every colour, font and radius lives in this first block.
+   To match your site, replace these values with your site's tokens
+   (e.g. --bge-font: var(--site-body-font)). Nothing else needs editing.
+   ========================================================================== */
+.bge {
+  color-scheme: light;
+  /* Matched to the site theme (academicpages / Minimal Mistakes, _sass/_variables.scss) */
+  --bge-font: -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif; /* $sans-serif */
+  --bge-font-head: var(--bge-font);  /* $header-font-family = $sans-serif */
+  --bge-surface: #ffffff;            /* $background-color */
+  --bge-surface-2: #fafafa;          /* $code-background-color */
+  --bge-text: #494e52;               /* $text-color ($dark-gray) */
+  --bge-text-2: #686f74;             /* $gray darkened to pass AA contrast for small text */
+  --bge-border: #e4e6e7;             /* between $lighter-gray and $light-gray, so control borders stay visible */
+  --bge-grid: #eceeef;
+  --bge-axis: #7a8288;               /* $gray */
+  --bge-accent: #357085;             /* $info-color link teal (#52adc8) darkened for 3:1 focus/outline contrast; same as the MBE map */
+  --bge-radius: 4px;                 /* $border-radius */
+  --bge-band-opacity: 0.38;
+
+  /* Family colours — validated categorical slots (CVD-safe, adjacent pairs) */
+  --bge-fam-arsenide: #257de0;
+  --bge-fam-phosphide: #f47230;
+  --bge-fam-antimonide: #00b894;
+  --bge-fam-nitride: #6a4ce2;
+  --bge-fam-groupIV: #666666;
+}
+
+/* Dark mode follows the site switch (<html data-theme="dark">), not the OS setting directly,
+   so the chart always matches the page around it. Values match _sass/_dark-mode.scss. */
+:root[data-theme="dark"] .bge {
+  color-scheme: dark;
+  --bge-surface: #1c1f22;
+  --bge-surface-2: #24282c;
+  --bge-text: #d5d9dc;
+  --bge-text-2: #9aa2a8;
+  --bge-border: #3a4045;
+  --bge-grid: #2c3135;
+  --bge-axis: #7d858b;
+  --bge-accent: #6cc0d8;
+  --bge-band-opacity: 0.42;
+  --bge-fam-arsenide: #338ced;
+  --bge-fam-phosphide: #e76624;
+  --bge-fam-antimonide: #00a888;
+  --bge-fam-nitride: #9887ef;
+  --bge-fam-groupIV: #9c9c9c;
+}
+
+/* ───────────────────────── layout ───────────────────────── */
+.bge {
+  font-family: var(--bge-font);
+  color: var(--bge-text);
+  background: var(--bge-surface);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.bge *, .bge *::before, .bge *::after { box-sizing: border-box; }
+
+.bge-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 16px; }
+.bge-title { font-family: var(--bge-font-head); font-size: 1.35rem; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+.bge-sub { margin: 0; color: var(--bge-text-2); max-width: 60ch; }
+.bge-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.bge-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .bge-body { grid-template-columns: 1fr; } }
+
+/* ───────────────────────── controls ───────────────────────── */
+.bge-btn {
+  font: inherit; font-size: 13px; color: var(--bge-text);
+  background: var(--bge-surface); border: 1px solid var(--bge-border);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.bge-btn:hover { border-color: var(--bge-accent); }
+.bge-btn:focus-visible, .bge-chip:focus-visible { outline: 2px solid var(--bge-accent); outline-offset: 2px; }
+.bge-btn-quiet { border-color: transparent; color: var(--bge-text-2); padding: 2px 8px; }
+
+.bge-side { display: flex; flex-direction: column; gap: 14px; }
+.bge-fam { border: 0; margin: 0; padding: 0; min-width: 0; }
+.bge-fam > legend { font-weight: 600; font-size: 13px; padding: 0; margin-bottom: 6px; }
+.bge-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; }
+.bge-check input { accent-color: var(--bge-accent); margin: 0; }
+.bge-check.is-off { opacity: .45; cursor: default; }
+.bge-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+.bge-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.bge-chip {
+  --chip: var(--bge-text-2);
+  font: inherit; font-size: 12.5px; font-variant-numeric: tabular-nums;
+  padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  color: var(--bge-text-2); background: transparent;
+  border: 1px dashed var(--bge-border);
+  transition: all .15s;
+}
+.bge-chip[aria-pressed="true"] {
+  color: var(--bge-text); border-style: solid; border-color: var(--chip);
+  background: color-mix(in srgb, var(--chip) 12%, transparent);
+}
+.bge-chip-sub[aria-pressed="true"] { --chip: var(--bge-text-2); }
+
+.bge-alloys summary, .bge-table summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.bge-alloy-list { display: grid; gap: 4px; margin-top: 6px; }
+.bge-hint { color: var(--bge-text-2); font-size: 12.5px; margin: 4px 0; }
+.bge-temp { display: flex; align-items: center; gap: 10px; }
+.bge-temp input { flex: 1; accent-color: var(--bge-accent); }
+.bge-temp output { font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; font-size: 13px; }
+
+.bge-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.bge-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--bge-text-2); }
+.bge-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.bge-legend-item svg { color: var(--bge-text-2); }
+.bge-actions { display: flex; align-items: center; gap: 12px; }
+
+/* ───────────────────────── chart ───────────────────────── */
+.bge-chart { position: relative; width: 100%; }
+.bge-svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; cursor: crosshair; font-family: var(--bge-font); }
+.bge-band { opacity: var(--bge-band-opacity); }
+.bge-grid line { stroke: var(--bge-grid); stroke-width: 1; }
+.bge-axis line { stroke: var(--bge-axis); stroke-width: 1; }
+.bge-axis text { fill: var(--bge-text-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.bge-axis .bge-axis-title { fill: var(--bge-text); font-size: 12.5px; font-weight: 500; }
+
+.bge-subs line { stroke: var(--bge-text-2); stroke-width: 1; stroke-dasharray: 2 4; opacity: .8; }
+.bge-subs text { fill: var(--bge-text-2); font-size: 11px; }
+
+.bge-halo { fill: none; stroke: var(--bge-surface); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.bge-curve { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bge-curve.is-hover { stroke-width: 3.25; }
+
+.bge-pt { stroke-width: 2; }
+.bge-label {
+  fill: var(--bge-text); font-size: 12px; font-weight: 600;
+  paint-order: stroke; stroke: var(--bge-surface); stroke-width: 3px; stroke-linejoin: round;
+}
+
+.bge-focus line { stroke: var(--bge-text-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.bge-focus circle { fill: none; stroke: var(--bge-text); stroke-width: 2; }
+.bge-pin { fill: none; stroke: var(--bge-text); stroke-width: 1.5; }
+.bge-pin-n { fill: var(--bge-text); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--bge-surface); stroke-width: 3px; }
+.bge-brush { fill: color-mix(in srgb, var(--bge-accent) 12%, transparent); stroke: var(--bge-accent); stroke-width: 1; stroke-dasharray: 4 3; }
+
+.bge-tip {
+  position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2;
+  min-width: 200px; max-width: 300px;
+  background: var(--bge-surface); color: var(--bge-text);
+  border: 1px solid var(--bge-border); border-radius: 8px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .12);
+  padding: 8px 10px; font-size: 12.5px;
+}
+.bge-tip-title, .bge-card-title { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.bge-tip-row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.bge-tip-row span:first-child { color: var(--bge-text-2); }
+
+/* ───────────────────────── readout & table ───────────────────────── */
+.bge-readout { margin-top: 10px; }
+.bge-readout-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.bge-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.bge-card { position: relative; background: var(--bge-surface-2); border: 1px solid var(--bge-border); border-radius: var(--bge-radius); padding: 10px 12px; font-size: 12.5px; }
+.bge-card-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; color: var(--bge-text-2); font-size: 16px; cursor: pointer; }
+.bge-pin-badge { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bge-text); color: var(--bge-surface); font-size: 11px; margin-right: 6px; vertical-align: 1px; }
+
+.bge-table { margin-top: 14px; }
+.bge-table table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bge-table th, .bge-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--bge-border); }
+.bge-table th { color: var(--bge-text-2); font-weight: 500; }
+.bge-foot { color: var(--bge-text-2); font-size: 12px; margin-top: 14px; max-width: 90ch; }
