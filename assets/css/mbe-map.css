@@ -156,6 +156,7 @@
 }
 .mbe-system .mbe-label { margin: 8px 0 4px; font-size: 11px; }
 .mbe-materials { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.mbe-insitu { margin: 0; }
 .mbe-sources { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; font-size: 12px; }
 .mbe-sources dt { color: var(--mbe-muted); }
 .mbe-sources dd { margin: 0; display: flex; flex-wrap: wrap; gap: 3px; }
@@ -183,6 +184,12 @@
 .mbe-badge {
   display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
   border: 1px dashed currentColor; border-radius: 4px; padding: 0 4px; color: var(--mbe-muted); vertical-align: middle;
+}
+/* "×N" badge: one entry standing for several identical systems */
+.mbe-qty {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; line-height: 1.6; vertical-align: middle;
+  color: var(--mbe-accent); background: color-mix(in srgb, var(--mbe-accent) 12%, transparent);
 }
 /* "Not reported" state for systems with no listed sources */
 .mbe-unreported {

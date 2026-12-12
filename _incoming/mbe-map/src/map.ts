@@ -7,7 +7,7 @@ import { feature, mesh } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { MbeSystem, Site } from './types';
 import { classColor } from './taxonomy';
-import { systemClassTokens, type ViewName } from './filters';
+import { systemClassTokens, systemCount, totalSystems, type ViewName } from './filters';
 
 export interface SiteGroup {
   site: Site;
@@ -173,14 +173,17 @@ export class MbeMap {
     const merged = enter.merge(sel);
     merged
       .attr('transform', (d) => this.markerTransform(d))
-      .attr('aria-label', (d) => `${d.site.institution}: ${d.systems.length} MBE system${d.systems.length > 1 ? 's' : ''}`)
+      .attr('aria-label', (d) => {
+        const n = totalSystems(d.systems);
+        return `${d.site.institution}: ${n} MBE system${n > 1 ? 's' : ''}`;
+      })
       .classed('is-placeholder', (d) => d.systems.every((s) => s.placeholder))
       .classed('is-selected', (d) => d.site.id === this.selectedId);
     merged.select<SVGGElement>('.mbe-marker-inner').each(function (d) {
       drawDonut(select(this), d);
     });
     // Draw bigger clusters underneath smaller ones.
-    merged.sort((a, b) => b.systems.length - a.systems.length);
+    merged.sort((a, b) => totalSystems(b.systems) - totalSystems(a.systems));
   }
 
   setSelected(siteId: string | null): void {
@@ -279,7 +282,7 @@ export class MbeMap {
   private showTip(el: SVGGElement, d: SiteGroup): void {
     const hostRect = this.host.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    const n = d.systems.length;
+    const n = totalSystems(d.systems);
     this.tooltip.innerHTML = `<strong>${esc(d.site.institution)}</strong><span>${esc(
       [d.site.city, d.site.region, d.site.countryCode].filter(Boolean).join(', '),
     )}</span><span>${n} system${n > 1 ? 's' : ''} · click for details</span>`;
@@ -296,9 +299,10 @@ export class MbeMap {
 function drawDonut(g: Selection<SVGGElement, SiteGroup, null, undefined>, d: SiteGroup): void {
   g.selectAll('*').remove();
   const counts = new Map<string, number>();
-  for (const s of d.systems) for (const c of systemClassTokens(s)) counts.set(c, (counts.get(c) ?? 0) + 1);
+  for (const s of d.systems)
+    for (const c of systemClassTokens(s)) counts.set(c, (counts.get(c) ?? 0) + systemCount(s));
 
-  const n = d.systems.length;
+  const n = totalSystems(d.systems);
   const r = 10 + 2.5 * Math.sqrt(n);
   const arcs = pie<[string, number]>()
     .value((x) => x[1])

@@ -51,11 +51,18 @@ export interface MbeSystem {
   pi?: string;
   group?: string;
   url?: string;
+  /** Number of systems/chambers this entry stands for (default 1), shown as "×N". */
+  count?: number;
   /** Empty array = material type unknown. */
   materialClasses: MaterialClass[];
   /** Representative materials grown, free text (e.g. "Bi2Se3", "(Bi,Sb)2Te3"). */
   materials?: string[];
   sources?: SourceGroup[];
+  /**
+   * In situ characterization attached to the system under vacuum (e.g. "STM", "ARPES", "XPS").
+   * RHEED is left out because nearly every MBE has it.
+   */
+  insitu?: string[];
   /** ISO date the entry was last checked against a public source. */
   lastVerified?: string;
   /** Demo-only entries; never ship these. */

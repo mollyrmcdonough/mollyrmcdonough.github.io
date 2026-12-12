@@ -78,3 +78,9 @@ Copy `dist/mbe-map.js`, `src/styles.css` and `public/data/*` to your site, then 
 }
 ```
 If a lab doesn't report its materials, use `"materialClasses": []`. The entry will then appear under **Unknown**.
+
+If a lab has several identical systems (for example "three oxide MBEs" with no other detail), add one entry with `"count": 3` instead of numbering them in the name. It shows as a "×3" badge, and the map's totals, marker numbers and filter counts include all three.
+
+Write system names in title case (for example "Plasma-Assisted Nitride MBE"), keeping model names and acronyms as the maker or lab writes them.
+
+List in situ characterization attached to a system under vacuum in `"insitu"`, for example `["STM", "ARPES", "XPS"]`. Leave out RHEED, which nearly every MBE has. These show in the detail panel and as filter chips (a system must have all selected techniques).

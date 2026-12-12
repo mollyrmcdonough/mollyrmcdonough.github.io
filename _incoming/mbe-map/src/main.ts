@@ -14,10 +14,13 @@ import {
 } from './taxonomy';
 import {
   allElements,
+  allTools,
   matches,
   readStateFromUrl,
   systemClassTokens,
+  systemCount,
   systemElements,
+  totalSystems,
   writeStateToUrl,
   type FilterState,
 } from './filters';
@@ -58,6 +61,8 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     search: $<HTMLInputElement>(root, '[data-mbe="search"]'),
     classes: $<HTMLElement>(root, '[data-mbe="classes"]'),
     elements: $<HTMLElement>(root, '[data-mbe="elements"]'),
+    /** Optional: embeds without this container simply have no in situ filter. */
+    tools: root.querySelector<HTMLElement>('[data-mbe="tools"]'),
     clear: $<HTMLButtonElement>(root, '[data-mbe="clear"]'),
     views: root.querySelectorAll<HTMLButtonElement>('[data-view]'),
     map: $<HTMLElement>(root, '[data-mbe="map"]'),
@@ -84,6 +89,7 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     UNKNOWN,
   ];
   const elementList = allElements(data.systems);
+  const toolList = allTools(data.systems);
 
   /**
    * The element filter laid out as a periodic table. Elements that appear in at least one
@@ -133,13 +139,18 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     // an element that never co-occurs with the current selection gets 0 and is disabled.
     const classCounts = new Map<string, number>();
     const elCounts = new Map<string, number>();
+    const toolCounts = new Map<string, number>();
     for (const s of data.systems) {
       const site = siteOf(s);
       if (!site) continue;
+      const k = systemCount(s);
       if (matches(s, site, state, { skipClasses: true }))
-        for (const c of systemClassTokens(s)) classCounts.set(c, (classCounts.get(c) ?? 0) + 1);
+        for (const c of systemClassTokens(s)) classCounts.set(c, (classCounts.get(c) ?? 0) + k);
       if (matches(s, site, state))
-        for (const e of systemElements(s)) elCounts.set(e, (elCounts.get(e) ?? 0) + 1);
+        for (const e of systemElements(s)) elCounts.set(e, (elCounts.get(e) ?? 0) + k);
+      // In situ techniques must ALL match, like elements.
+      if (matches(s, site, state))
+        for (const x of s.insitu ?? []) toolCounts.set(x, (toolCounts.get(x) ?? 0) + k);
     }
 
     els.classes.innerHTML = classTokens
@@ -156,7 +167,17 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
 
     els.elements.innerHTML = periodicTableCells(elCounts);
 
-    const active = state.classes.size + state.elements.size + (state.query ? 1 : 0);
+    if (els.tools)
+      els.tools.innerHTML = toolList
+        .map((x) => {
+          const on = state.tools.has(x);
+          const n = toolCounts.get(x) ?? 0;
+          return `<button type="button" class="mbe-chip" data-tool="${esc(x)}" aria-pressed="${on}"
+            ${!on && n === 0 ? 'disabled' : ''}>${esc(x)}<span class="mbe-chip-n">${n}</span></button>`;
+        })
+        .join('');
+
+    const active = state.classes.size + state.elements.size + state.tools.size + (state.query ? 1 : 0);
     els.clear.hidden = active === 0;
   }
 
@@ -176,6 +197,12 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     return `<div class="mbe-el-tags">${list
       .map((e) => `<span class="mbe-el-tag${state.elements.has(e) ? ' is-hit' : ''}">${esc(e)}</span>`)
       .join('')}</div>`;
+  }
+
+  /** "×N" badge for an entry that stands for N systems; empty for a single system. */
+  function qtyBadge(s: MbeSystem): string {
+    const n = systemCount(s);
+    return n > 1 ? ` <span class="mbe-qty" title="${n} systems in this entry">×${n}</span>` : '';
   }
 
   function classPills(s: MbeSystem): string {
@@ -198,7 +225,7 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
       .map((s) => {
         const site = siteOf(s);
         return `<tr data-site="${esc(site.id)}" class="${s.placeholder ? 'is-placeholder' : ''}">
-          <td><button type="button" class="mbe-linkbtn" data-site="${esc(site.id)}">${esc(s.name)}</button>
+          <td><button type="button" class="mbe-linkbtn" data-site="${esc(site.id)}">${italicizeLatin(esc(s.name))}</button>${qtyBadge(s)}
             ${s.placeholder ? '<span class="mbe-badge">placeholder</span>' : ''}</td>
           <td>${websiteCell(s)}</td>
           <td>${esc(site.institution)}<div class="mbe-muted">${esc(
@@ -220,7 +247,7 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     const site = sitesById.get(selectedSite)!;
     const all = data.systems.filter((s) => s.siteId === site.id);
     const shown = all.filter((s) => matches(s, site, state));
-    const hiddenN = all.length - shown.length;
+    const hiddenN = totalSystems(all) - totalSystems(shown);
 
     els.detail.innerHTML = `
       <header class="mbe-detail-head">
@@ -234,7 +261,7 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
         ${shown
           .map(
             (s) => `<article class="mbe-system">
-              <h4>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}
+              <h4>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${italicizeLatin(esc(s.name))}</a>` : italicizeLatin(esc(s.name))}${qtyBadge(s)}
                 ${s.placeholder ? '<span class="mbe-badge">placeholder</span>' : ''}</h4>
               ${s.pi ? `<p class="mbe-pi">${esc(s.pi)}${s.group ? ` · ${esc(s.group)}` : ''}</p>` : ''}
               <div class="mbe-pills">${classPills(s)}</div>
@@ -243,6 +270,13 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
                   ? `<p class="mbe-label">Materials grown</p><p class="mbe-materials">${s.materials
                       .map((m) => `<span>${formatFormula(m)}</span>`)
                       .join('')}</p>`
+                  : ''
+              }
+              ${
+                s.insitu?.length
+                  ? `<p class="mbe-label"><i>In situ</i> characterization</p><div class="mbe-el-tags mbe-insitu">${s.insitu
+                      .map((x) => `<span class="mbe-el-tag${state.tools.has(x) ? ' is-hit' : ''}">${esc(x)}</span>`)
+                      .join('')}</div>`
                   : ''
               }
               ${
@@ -285,7 +319,7 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     renderList(systems);
     renderDetail();
     els.views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-    els.count.textContent = `${systems.length} of ${data.systems.length} systems · ${groups.size} site${
+    els.count.textContent = `${totalSystems(systems)} of ${totalSystems(data.systems)} systems · ${groups.size} site${
       groups.size === 1 ? '' : 's'
     }`;
     writeStateToUrl(state);
@@ -321,6 +355,14 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
     render();
   });
 
+  els.tools?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tool]');
+    if (!btn) return;
+    const x = btn.dataset.tool!;
+    state.tools.has(x) ? state.tools.delete(x) : state.tools.add(x);
+    render();
+  });
+
   let t: number | undefined;
   els.search.value = state.query;
   els.search.addEventListener('input', () => {
@@ -334,6 +376,7 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
   els.clear.addEventListener('click', () => {
     state.classes.clear();
     state.elements.clear();
+    state.tools.clear();
     state.query = els.search.value = '';
     render();
   });
@@ -365,9 +408,18 @@ export async function mountMbeMap(root: HTMLElement): Promise<void> {
   map.setView(state.view);
 }
 
-/** "Bi2Se3" -> Bi<sub>2</sub>Se<sub>3</sub> */
+/**
+ * Subscripts stoichiometry in a formula: only numbers that directly follow an element symbol
+ * or a closing bracket ("Bi2Se3", "(Al,Ga)2O3", "In0.75Ga0.25As"). Numbers that start a word
+ * ("2D materials", "3d metals", "Si(001)") stay as they are.
+ */
 function formatFormula(f: string): string {
-  return esc(f).replace(/(\d+(?:\.\d+)?)/g, '<sub>$1</sub>');
+  return italicizeLatin(esc(f).replace(/(?<=[A-Za-z)\]δ])(\d+(?:\.\d+)?)/g, '<sub>$1</sub>'));
+}
+
+/** Sets Latin phrases such as "in situ" in italics. Takes already-escaped HTML. */
+function italicizeLatin(html: string): string {
+  return html.replace(/\bin[ -]situ\b/gi, (m) => `<i>${m}</i>`);
 }
 
 document.querySelectorAll<HTMLElement>('[data-mbe-map]').forEach((root) => {
