@@ -1,0 +1,89 @@
+---
+layout: archive
+title: "Where in the world do people do MBE?"
+permalink: /resources/mbe-map/
+author_profile: false
+# Keep this page out of search results.
+robots: noindex
+sitemap: false
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/mbe-map.css' | relative_url }}" />
+<style>
+  /* This page only: no author sidebar, so let the map use the full content width
+     instead of the theme's sidebar-offset archive column. */
+  #main .archive { float: none; width: 100%; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+</style>
+
+<p><a href="{{ '/resources/' | relative_url }}">&larr; All resources</a></p>
+
+<section class="mbe-map" data-mbe-map
+         data-src="{{ '/assets/data/mbe-map/mbe-systems.json' | relative_url }}"
+         data-world-topo="{{ '/assets/data/mbe-map/countries-110m.json' | relative_url }}"
+         data-us-topo="{{ '/assets/data/mbe-map/states-10m.json' | relative_url }}"
+         data-lakes="{{ '/assets/data/mbe-map/great-lakes-50m.json' | relative_url }}">
+
+  <header class="mbe-head">
+    <div>
+      <p class="mbe-eyebrow">Community resource</p>
+      <h2>MBE Locator</h2>
+      <p class="mbe-lede">Filter by material class or by the source elements a chamber has installed.</p>
+    </div>
+    <p class="mbe-count" data-mbe="count" aria-live="polite"></p>
+  </header>
+
+  <div class="mbe-layout">
+    <aside class="mbe-filters" aria-label="Filters">
+      <label class="mbe-search">
+        <span class="mbe-label">Search</span>
+        <input type="search" data-mbe="search" placeholder="Institution, system, material…" autocomplete="off" />
+      </label>
+
+      <fieldset>
+        <legend class="mbe-label">Material class <span class="mbe-hint">matches any</span></legend>
+        <div class="mbe-chips" data-mbe="classes"></div>
+      </fieldset>
+
+      <button type="button" class="mbe-clear" data-mbe="clear" hidden>Clear all filters</button>
+    </aside>
+
+    <div class="mbe-stage">
+      <div class="mbe-toolbar" role="group" aria-label="Map view">
+        <button type="button" data-view="us">United States</button>
+        <button type="button" data-view="world">World</button>
+        <button type="button" data-view="fit" class="mbe-ghost">Zoom to results</button>
+        <span class="mbe-toolbar-hint">Scroll or pinch to zoom · drag to pan</span>
+      </div>
+      <div class="mbe-mapbox" data-mbe="map">
+        <aside class="mbe-detail" data-mbe="detail" hidden aria-live="polite"></aside>
+      </div>
+      <fieldset class="mbe-pt">
+        <legend class="mbe-label">Source elements <span class="mbe-hint">must have all · faded elements aren't listed for any system yet</span></legend>
+        <div class="mbe-pt-scroll"><div class="mbe-elements" data-mbe="elements"></div></div>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="mbe-table-wrap">
+    <table class="mbe-table">
+      <caption>All matching systems</caption>
+      <thead>
+        <tr><th scope="col">System</th><th scope="col">Website</th><th scope="col">Institution</th>
+            <th scope="col">Material classes</th><th scope="col">Source elements</th></tr>
+      </thead>
+      <tbody data-mbe="rows"></tbody>
+    </table>
+    <p class="mbe-empty" data-mbe="empty" hidden>No systems match these filters.</p>
+  </div>
+
+  <footer class="mbe-foot">
+    <p class="mbe-source-note">All data shown here was compiled from publicly available research group and
+      facility websites, linked for each system. Configurations change, so check the linked page for the
+      latest details.</p>
+    {% comment %}Uses the author email from _config.yml; swap for a form URL later if desired.{% endcomment %}
+    <p>Know of a system that's missing or out of date?
+      <a href="mailto:{{ site.author.email }}?subject=MBE%20map%20suggestion">Suggest an edit</a>.</p>
+  </footer>
+</section>
+
+<script type="module" src="{{ '/assets/js/mbe-map.js' | relative_url }}"></script>

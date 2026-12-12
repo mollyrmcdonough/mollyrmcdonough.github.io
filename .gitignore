@@ -10,3 +10,8 @@ Gemfile.lock
 # Ingore files created by npm
 node_modules
 package-lock.json
+
+# MBE map component (_incoming/mbe-map): keep build output and fake demo data out of
+# this public repo. The site uses the built copy in assets/js/mbe-map.js.
+_incoming/mbe-map/dist/
+_incoming/mbe-map/scripts/placeholders.json

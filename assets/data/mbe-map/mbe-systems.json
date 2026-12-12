@@ -1,0 +1,765 @@
+{
+  "sites": [
+    {
+      "id": "psu-up",
+      "institution": "The Pennsylvania State University",
+      "city": "University Park",
+      "region": "PA",
+      "country": "United States",
+      "countryCode": "US",
+      "lat": 40.7982,
+      "lng": -77.8599
+    },
+    {
+      "id": "tufts-medford",
+      "institution": "Tufts University",
+      "city": "Medford",
+      "region": "MA",
+      "country": "United States",
+      "countryCode": "US",
+      "lat": 42.4075,
+      "lng": -71.119
+    },
+    {
+      "id": "ucsb",
+      "institution": "University of California, Santa Barbara",
+      "city": "Santa Barbara",
+      "region": "CA",
+      "country": "United States",
+      "countryCode": "US",
+      "lat": 34.414,
+      "lng": -119.8489
+    },
+    {
+      "id": "osu-columbus",
+      "institution": "The Ohio State University",
+      "city": "Columbus",
+      "region": "OH",
+      "country": "United States",
+      "countryCode": "US",
+      "lat": 40.0023,
+      "lng": -83.0157
+    },
+    {
+      "id": "cint-sandia",
+      "institution": "Center for Integrated Nanotechnologies (CINT), Sandia National Laboratories",
+      "city": "Albuquerque",
+      "region": "NM",
+      "country": "United States",
+      "countryCode": "US",
+      "lat": 35.054,
+      "lng": -106.53
+    }
+  ],
+  "systems": [
+    {
+      "id": "psu-mbe1-multimodule",
+      "siteId": "psu-up",
+      "name": "Multi-Module UHV Chalcogenide MBE",
+      "materialClasses": [
+        "Chalcogenides",
+        "Topological insulators",
+        "TMDs",
+        "Superconductors"
+      ],
+      "materials": [
+        "Bi2Se3",
+        "Bi2Te3",
+        "(Bi,Sb)2Te3",
+        "MoSe2",
+        "MoTe2",
+        "NbSe2",
+        "WSe2",
+        "WTe2",
+        "FeSe"
+      ],
+      "sources": [
+        {
+          "kind": "effusion",
+          "elements": [
+            "Bi",
+            "Cr",
+            "Fe",
+            "Sb",
+            "Te"
+          ],
+          "note": "Knudsen thermal effusion cells"
+        },
+        {
+          "kind": "cracker",
+          "elements": [
+            "Se"
+          ]
+        },
+        {
+          "kind": "ebeam",
+          "elements": [
+            "Al",
+            "Mo",
+            "Nb",
+            "Ta",
+            "V",
+            "W"
+          ]
+        }
+      ],
+      "url": "https://www.mri.psu.edu/2d-crystal-consortium/user-facilities/thin-films/multi-module-uhv-mbe-mbe-1"
+    },
+    {
+      "id": "psu-mbe2-chalcogenide",
+      "siteId": "psu-up",
+      "name": "Hybrid MBE (MBE 2)",
+      "materialClasses": [
+        "Chalcogenides"
+      ],
+      "sources": [
+        {
+          "kind": "effusion",
+          "elements": [
+            "Se",
+            "In",
+            "Bi",
+            "Fe",
+            "Te",
+            "Sn",
+            "Eu",
+            "Ga"
+          ],
+          "note": "Solid source"
+        },
+        {
+          "kind": "ebeam",
+          "elements": [
+            "Pt",
+            "Si",
+            "Ge",
+            "Pd"
+          ]
+        }
+      ],
+      "url": "https://www.mri.psu.edu/2d-crystal-consortium/user-facilities/thin-films/hybrid-mbe-mbe-2"
+    },
+    {
+      "id": "psu-iiiv",
+      "siteId": "psu-up",
+      "name": "III-V MBE",
+      "materialClasses": [
+        "III-V"
+      ],
+      "sources": [
+        {
+          "kind": "effusion",
+          "elements": [
+            "As",
+            "Sb",
+            "In",
+            "Ga",
+            "Al",
+            "Bi"
+          ],
+          "note": "Solid source"
+        },
+        {
+          "kind": "dopant",
+          "elements": [
+            "Si",
+            "Ge"
+          ]
+        }
+      ],
+      "url": "https://sites.psu.edu/lawgroup/"
+    },
+    {
+      "id": "tufts-genxplor-gm1",
+      "siteId": "tufts-medford",
+      "name": "Veeco GEN Xplor (GM1)",
+      "group": "Tufts Epitaxial Core Facility (TEC)",
+      "url": "https://engineering.tufts.edu/epitaxycore/equipment-capabilities/molecular-beam-epitaxy-mbe",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "Arsenides",
+        "Antimonides"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "Ga",
+            "In",
+            "As",
+            "Sb",
+            "Bi"
+          ],
+          "note": "Source types not stated on the facility page"
+        },
+        {
+          "kind": "dopant",
+          "elements": [
+            "Si",
+            "Be",
+            "Te"
+          ],
+          "note": "Te supplied from a GaTe dopant source"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "tufts-genxplor-gm2",
+      "siteId": "tufts-medford",
+      "name": "Veeco GEN Xplor (GM2)",
+      "group": "Tufts Epitaxial Core Facility (TEC)",
+      "url": "https://engineering.tufts.edu/epitaxycore/equipment-capabilities/molecular-beam-epitaxy-mbe",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "Arsenides"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "Ga",
+            "In",
+            "Tl",
+            "As"
+          ],
+          "note": "Source types not stated on the facility page"
+        },
+        {
+          "kind": "dopant",
+          "elements": [
+            "Si",
+            "Be"
+          ]
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "tufts-vg90-gm1",
+      "siteId": "tufts-medford",
+      "name": "VG90 (GM1)",
+      "group": "Tufts Epitaxial Core Facility (TEC)",
+      "url": "https://engineering.tufts.edu/epitaxycore/equipment-capabilities/molecular-beam-epitaxy-mbe",
+      "materialClasses": [
+        "Group IV"
+      ],
+      "materials": [
+        "SiGe",
+        "SiGeSn"
+      ],
+      "sources": [
+        {
+          "kind": "ebeam",
+          "elements": [
+            "Si",
+            "Ge"
+          ]
+        },
+        {
+          "kind": "effusion",
+          "elements": [
+            "Sn"
+          ]
+        },
+        {
+          "kind": "dopant",
+          "elements": [
+            "Ga",
+            "Sb",
+            "In"
+          ],
+          "note": "Solid-source dopant cells; Sb or In on a rotating dopant cell"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "ucsb-v80h-iiiv",
+      "siteId": "ucsb",
+      "name": "VG V80H III-V MBE",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "GaAs",
+        "InAs",
+        "InSb",
+        "InAsSb",
+        "III-V nanowires (VLS, SAG)",
+        "self-assembled RE-V"
+      ],
+      "lastVerified": "2026-12-11",
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Ga",
+            "In",
+            "As",
+            "Sb"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated (rare-earth element for RE-V growth not named)"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-evo50-cryo",
+      "siteId": "ucsb",
+      "name": "Scienta Omicron EVO 50 Cryo-MBE",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Superconductors"
+      ],
+      "materials": [
+        "Ta",
+        "Nb",
+        "Al",
+        "Mo",
+        "Ge",
+        "Bi",
+        "V"
+      ],
+      "lastVerified": "2026-12-11",
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "V",
+            "Ge",
+            "Nb",
+            "Mo",
+            "Ta",
+            "Bi"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-mod-gen2-heusler",
+      "siteId": "ucsb",
+      "name": "MOD Gen II EMOF MBE (Heuslers)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Magnetic"
+      ],
+      "materials": [
+        "Co2MnAl",
+        "Co2MnSi",
+        "Fe2MnAl",
+        "Fe2MnSi",
+        "CoFe",
+        "PtLuSb",
+        "PtLuBi",
+        "Bi",
+        "BiSb"
+      ],
+      "lastVerified": "2026-12-11",
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "Si",
+            "Mn",
+            "Fe",
+            "Co",
+            "Sb",
+            "Lu",
+            "Pt",
+            "Bi"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-v80-heusler",
+      "siteId": "ucsb",
+      "name": "VG V80 MBE (Heuslers)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Magnetic",
+        "Group IV"
+      ],
+      "materials": [
+        "NiTiSn",
+        "CoTiSb",
+        "NiTiSb",
+        "CoFeSb",
+        "Co2TiGe",
+        "Co2TiSn",
+        "α-Sn",
+        "SnGe"
+      ],
+      "lastVerified": "2026-12-11",
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Ti",
+            "Fe",
+            "Co",
+            "Ni",
+            "Ge",
+            "Sn",
+            "Sb"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-v80h-cbe",
+      "siteId": "ucsb",
+      "name": "VG V80H III-V CBE",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "Phosphides",
+        "Arsenides",
+        "Selective-area-grown nanowires"
+      ],
+      "sources": [
+        {
+          "kind": "effusion",
+          "elements": [
+            "B"
+          ],
+          "note": "High-temperature boron cell; other effusion cells and 13 gas lines not itemized on the page"
+        },
+        {
+          "kind": "other",
+          "elements": [
+            "P",
+            "As"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated (group-III sources not named on the page)"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "ucsb-v80-momb",
+      "siteId": "ucsb",
+      "name": "VG V80 Metal-Organic MBE (Heuslers)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Magnetic"
+      ],
+      "materials": [
+        "Li-based Heuslers and half-Heuslers",
+        "Mg-based Heuslers and half-Heuslers"
+      ],
+      "lastVerified": "2026-12-11",
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Li",
+            "Mg"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated (only the Li/Mg base is named; other constituents not listed)"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-veeco",
+      "siteId": "ucsb",
+      "name": "Veeco MBE (experimental)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "ucsb-v80-oxide-nitride",
+      "siteId": "ucsb",
+      "name": "VG V80 MBE (Oxides and Nitrides)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Oxides",
+        "TMDs",
+        "Magnetic"
+      ],
+      "materials": [
+        "h-BN",
+        "MnO",
+        "CuO"
+      ],
+      "lastVerified": "2026-12-11",
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "B",
+            "N",
+            "O",
+            "Mn",
+            "Cu"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated (N and O may come from the ECR plasma source or gas lines)"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-new-bi",
+      "siteId": "ucsb",
+      "name": "\"New Bi\" MBE (Superconductors)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Superconductors"
+      ],
+      "materials": [
+        "Superconductors on semiconductors"
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "ucsb-big-bi",
+      "siteId": "ucsb",
+      "name": "\"Big Bi\" MBE (Metals and Dielectrics)",
+      "url": "https://palmstrom.cnsi.ucsb.edu/facilities/materials-growth",
+      "materialClasses": [
+        "Metals"
+      ],
+      "materials": [
+        "Capping and buffer layers"
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "osu-seal-mbe1",
+      "siteId": "osu-columbus",
+      "name": "SEAL MBE1 (GEN II, III-V)",
+      "group": "SEAL MBE Lab",
+      "url": "https://ece.osu.edu/seal#facilities",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "AlGaInAsP-based III-Vs"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "Ga",
+            "In",
+            "As",
+            "P"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "osu-seal-mbe2",
+      "siteId": "osu-columbus",
+      "name": "SEAL MBE2 (GEN II, SiGe)",
+      "group": "SEAL MBE Lab",
+      "url": "https://ece.osu.edu/seal#facilities",
+      "materialClasses": [
+        "Group IV"
+      ],
+      "materials": [
+        "SiGe"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Si"
+          ],
+          "note": "DC silicon sublimation source"
+        },
+        {
+          "kind": "effusion",
+          "elements": [
+            "Ge"
+          ]
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "osu-seal-mbe3",
+      "siteId": "osu-columbus",
+      "name": "SEAL MBE3 (plasma-assisted, III-N)",
+      "group": "SEAL MBE Lab",
+      "url": "https://ece.osu.edu/seal#facilities",
+      "materialClasses": [
+        "III-N"
+      ],
+      "materials": [
+        "AlGaInN-based III-Ns"
+      ],
+      "sources": [
+        {
+          "kind": "plasma",
+          "elements": [
+            "N"
+          ],
+          "note": "N2 plasma sources (Veeco and Riber)"
+        },
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "Ga",
+            "In"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "osu-seal-mbe4",
+      "siteId": "osu-columbus",
+      "name": "SEAL MBE4 (plasma-assisted, oxides and spin materials)",
+      "group": "SEAL MBE Lab",
+      "url": "https://ece.osu.edu/seal#facilities",
+      "materialClasses": [
+        "Oxides",
+        "Magnetic"
+      ],
+      "materials": [
+        "Wide-bandgap oxides",
+        "Spin metals (Fe, Pt)"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Fe",
+            "Pt"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        },
+        {
+          "kind": "plasma",
+          "elements": [
+            "O"
+          ],
+          "note": "Inferred: plasma-assisted oxide growth; gas not stated"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "osu-seal-mbe5",
+      "siteId": "osu-columbus",
+      "name": "SEAL MBE5 (GEN930, 2D materials)",
+      "group": "SEAL MBE Lab",
+      "url": "https://ece.osu.edu/seal#facilities",
+      "materialClasses": [
+        "TMDs",
+        "Chalcogenides"
+      ],
+      "materials": [
+        "GaSe",
+        "GaTe",
+        "MoWSe2"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Ga",
+            "Mo",
+            "W",
+            "Se",
+            "Te"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "osu-seal-amber",
+      "siteId": "osu-columbus",
+      "name": "SEAL AMBER (MBE6, Sb/As III-Vs)",
+      "group": "SEAL MBE Lab",
+      "url": "https://ece.osu.edu/seal#facilities",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "SbAs-based materials"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "As",
+            "Sb"
+          ],
+          "note": "Inferred from the materials listed on the facility page; source type not stated (group-III sources not named)"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "id": "cint-iiiv-mbe",
+      "siteId": "cint-sandia",
+      "name": "III-V MBE reactors",
+      "group": "CINT",
+      "url": "https://cint.lanl.gov/capabilities/capability-pages/capabilities-synthesis/syn-111-v-semi-molec-beam-epitaxy.shtml",
+      "materialClasses": [
+        "III-V"
+      ],
+      "materials": [
+        "High-mobility 2DEG/2DHG",
+        "THz QCLs",
+        "Quantum dots and dashes",
+        "MWIR strained-layer superlattices",
+        "Interband cascade lasers"
+      ],
+      "sources": [
+        {
+          "kind": "other",
+          "elements": [
+            "Al",
+            "Ga",
+            "In"
+          ],
+          "note": "Group-III sources; type not stated"
+        },
+        {
+          "kind": "cracker",
+          "elements": [
+            "P",
+            "As",
+            "Sb"
+          ],
+          "note": "Valved crackers"
+        },
+        {
+          "kind": "dopant",
+          "elements": [
+            "Be",
+            "C",
+            "Si",
+            "Te"
+          ],
+          "note": "p-type Be, C; n-type Si, GaTe"
+        }
+      ],
+      "lastVerified": "2026-12-11"
+    }
+  ]
+}

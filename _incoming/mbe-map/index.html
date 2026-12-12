@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MBE Systems Map</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!--
+    Drop this <section> into any page. Data attributes:
+      data-src        URL of the systems JSON
+      data-world-topo URL of world-atlas countries-110m.json (self-host recommended)
+      data-us-topo    URL of us-atlas states-10m.json
+      data-lakes      optional URL of a lakes GeoJSON (Great Lakes from Natural Earth ne_50m_lakes), drawn as water
+  -->
+  <section class="mbe-map" data-mbe-map
+           data-src="./public/data/mbe-systems.json"
+           data-world-topo="./public/data/countries-110m.json"
+           data-us-topo="./public/data/states-10m.json"
+           data-lakes="./public/data/great-lakes-50m.json">
+
+    <header class="mbe-head">
+      <div>
+        <p class="mbe-eyebrow">Community resource</p>
+        <h2>Molecular Beam Epitaxy Systems</h2>
+        <p class="mbe-lede">Where MBE growth happens, and what each chamber is set up to grow.
+          Filter by material class or by the source elements a chamber has installed.</p>
+      </div>
+      <p class="mbe-count" data-mbe="count" aria-live="polite"></p>
+    </header>
+
+    <div class="mbe-layout">
+      <aside class="mbe-filters" aria-label="Filters">
+        <label class="mbe-search">
+          <span class="mbe-label">Search</span>
+          <input type="search" data-mbe="search" placeholder="Institution, system, material…" autocomplete="off" />
+        </label>
+
+        <fieldset>
+          <legend class="mbe-label">Material class <span class="mbe-hint">matches any</span></legend>
+          <div class="mbe-chips" data-mbe="classes"></div>
+        </fieldset>
+
+        <button type="button" class="mbe-clear" data-mbe="clear" hidden>Clear all filters</button>
+      </aside>
+
+      <div class="mbe-stage">
+        <div class="mbe-toolbar" role="group" aria-label="Map view">
+          <button type="button" data-view="us">United States</button>
+          <button type="button" data-view="world">World</button>
+          <button type="button" data-view="fit" class="mbe-ghost">Zoom to results</button>
+          <span class="mbe-toolbar-hint">Scroll or pinch to zoom · drag to pan</span>
+        </div>
+        <div class="mbe-mapbox" data-mbe="map">
+          <aside class="mbe-detail" data-mbe="detail" hidden aria-live="polite"></aside>
+        </div>
+        <fieldset class="mbe-pt">
+          <legend class="mbe-label">Source elements <span class="mbe-hint">must have all · faded elements aren't listed for any system yet</span></legend>
+          <div class="mbe-pt-scroll"><div class="mbe-elements" data-mbe="elements"></div></div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="mbe-table-wrap">
+      <table class="mbe-table">
+        <caption>All matching systems</caption>
+        <thead>
+          <tr><th scope="col">System</th><th scope="col">Website</th><th scope="col">Institution</th>
+              <th scope="col">Material classes</th><th scope="col">Source elements</th></tr>
+        </thead>
+        <tbody data-mbe="rows"></tbody>
+      </table>
+      <p class="mbe-empty" data-mbe="empty" hidden>No systems match these filters.</p>
+    </div>
+
+    <footer class="mbe-foot">
+      Know of a system that's missing or out of date? <a href="#suggest">Suggest an edit</a>.
+    </footer>
+  </section>
+
+  <script type="module" src="./dist/mbe-map.js"></script>
+</body>
+</html>

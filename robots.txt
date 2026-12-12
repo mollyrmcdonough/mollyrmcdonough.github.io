@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+User-agent: *
+# MBE map data (lists researchers by name): keep out of search engines.
+Disallow: /assets/data/mbe-map/
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

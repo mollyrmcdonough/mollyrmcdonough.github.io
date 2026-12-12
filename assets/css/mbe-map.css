@@ -1,0 +1,207 @@
+/* Everything is scoped under .mbe-map so it can live inside an existing site.
+   Re-theme by overriding the custom properties below. */
+.mbe-map {
+  --mbe-bg: #ffffff;
+  --mbe-surface: #f6f7f9;
+  --mbe-ink: #14181f;
+  --mbe-muted: #5d6673;
+  --mbe-line: #dde1e7;
+  --mbe-accent: #357085; /* site link teal ($info-color #52adc8), darkened for AA contrast with white chip text */
+  --mbe-ocean: #eaf0f6;
+  --mbe-land: #ffffff;
+  --mbe-land-line: #c9d2dd;
+  --mbe-state-line: #dfe5ec;
+  --mbe-radius: 10px;
+  --mbe-font: -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif; /* site $sans-serif */
+  --mbe-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  font-family: var(--mbe-font);
+  color: var(--mbe-ink);
+  background: var(--mbe-bg);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px;
+  line-height: 1.45;
+}
+.mbe-map *, .mbe-map *::before, .mbe-map *::after { box-sizing: border-box; }
+/* :where() keeps this at element specificity so .mbe-chip / .mbe-el font sizes win */
+:where(.mbe-map) button { font: inherit; color: inherit; cursor: pointer; }
+.mbe-map button:focus-visible, .mbe-map input:focus-visible, .mbe-marker:focus-visible {
+  outline: 2px solid var(--mbe-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.mbe-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 20px; }
+.mbe-eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mbe-accent); font-weight: 600; }
+.mbe-head h2 { margin: 4px 0 6px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; }
+.mbe-lede { margin: 0; color: var(--mbe-muted); max-width: 60ch; }
+.mbe-count { margin: 0; font-variant-numeric: tabular-nums; color: var(--mbe-muted); white-space: nowrap; font-size: 14px; }
+
+/* ---------- layout ---------- */
+.mbe-layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; }
+.mbe-layout > * { min-width: 0; } /* let wide children (periodic table) scroll instead of stretching the column */
+@media (max-width: 860px) {
+  .mbe-layout { grid-template-columns: 1fr; }
+  .mbe-head { flex-direction: column; align-items: start; }
+}
+
+/* ---------- filters ---------- */
+.mbe-filters { background: var(--mbe-surface); border-radius: var(--mbe-radius); padding: 16px; display: grid; gap: 18px; }
+.mbe-filters fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mbe-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mbe-muted); margin: 0 0 8px; text-align: left; }
+.mbe-hint { text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .8; }
+.mbe-search input {
+  box-sizing: border-box; /* host themes often set input[type=search] to content-box */
+  width: 100%; padding: 9px 11px; border: 1px solid var(--mbe-line); border-radius: 8px;
+  background: var(--mbe-bg); font: inherit; font-size: 14px;
+}
+
+.mbe-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mbe-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 9px; border-radius: 999px; font-size: 13px;
+  background: var(--mbe-bg); border: 1px solid var(--mbe-line);
+  transition: background .15s, border-color .15s;
+}
+.mbe-chip:hover:not(:disabled) { border-color: #b9c1cc; }
+.mbe-chip[aria-pressed="true"] { background: var(--mbe-ink); color: #fff; border-color: var(--mbe-ink); }
+.mbe-chip:disabled { opacity: .4; cursor: default; }
+.mbe-swatch { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.mbe-chip-n { font-variant-numeric: tabular-nums; font-size: 11px; opacity: .65; }
+
+/* Source-element filter: an 18-column periodic table under the map */
+.mbe-pt { margin: 14px 0 0; padding: 12px 14px 14px; border: 0; min-width: 0; background: var(--mbe-surface); border-radius: var(--mbe-radius); }
+.mbe-pt legend { float: left; width: 100%; padding: 0; }
+.mbe-pt-scroll { clear: both; overflow-x: auto; }
+.mbe-elements { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 3px; min-width: 540px; }
+.mbe-elements .mbe-el { font-size: clamp(10px, 1.1vw, 13px); }
+.mbe-pt-empty, .mbe-pt-marker {
+  aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px;
+  font-size: clamp(9px, 0.95vw, 11px); color: #b9c1cc; border: 1px dashed transparent; user-select: none;
+}
+.mbe-pt-empty { border-color: #e3e7ec; }
+.mbe-pt-marker { font-size: 9px; color: var(--mbe-muted); }
+.mbe-pt-f { margin-top: 6px; }
+.mbe-el {
+  aspect-ratio: 1; border: 1px solid var(--mbe-line); background: var(--mbe-bg); border-radius: 6px;
+  font-size: 13px; font-weight: 600; padding: 0;
+}
+.mbe-el[aria-pressed="true"] { background: var(--mbe-accent); border-color: var(--mbe-accent); color: #fff; }
+.mbe-el:disabled { opacity: .3; cursor: default; }
+
+.mbe-clear {
+  justify-self: start; background: none; border: 0; padding: 0;
+  color: var(--mbe-accent); text-decoration: underline; text-underline-offset: 3px; font-size: 14px;
+}
+
+/* ---------- map ---------- */
+.mbe-toolbar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.mbe-toolbar button {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--mbe-line); background: var(--mbe-bg); font-size: 14px;
+}
+.mbe-toolbar button[aria-pressed="true"] { background: var(--mbe-ink); color: #fff; border-color: var(--mbe-ink); }
+.mbe-toolbar .mbe-ghost { border-style: dashed; }
+.mbe-toolbar-hint { margin-left: auto; font-size: 12px; color: var(--mbe-muted); }
+
+.mbe-mapbox {
+  position: relative; border-radius: var(--mbe-radius); overflow: hidden;
+  border: 1px solid var(--mbe-line); background: var(--mbe-ocean);
+}
+.mbe-svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+.mbe-svg:active { cursor: grabbing; }
+.mbe-ocean { fill: var(--mbe-ocean); }
+.mbe-country { fill: var(--mbe-land); stroke: var(--mbe-land-line); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.mbe-state-border { fill: none; stroke: var(--mbe-state-line); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.mbe-lake { fill: var(--mbe-ocean); stroke: var(--mbe-land-line); stroke-width: .6; vector-effect: non-scaling-stroke; }
+
+.mbe-marker { cursor: pointer; outline: none; }
+.mbe-marker-halo { fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+.mbe-marker-core { fill: #fff; }
+.mbe-marker-count { text-anchor: middle; font-size: 10px; font-weight: 700; fill: var(--mbe-ink); pointer-events: none; }
+.mbe-marker:hover .mbe-marker-halo, .mbe-marker:focus-visible .mbe-marker-halo { fill: var(--mbe-ink); }
+.mbe-marker.is-selected .mbe-marker-halo { fill: var(--mbe-accent); }
+.mbe-marker.is-placeholder { opacity: .55; }
+
+.mbe-tooltip {
+  position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 3;
+  background: var(--mbe-ink); color: #fff; border-radius: 8px; padding: 7px 10px;
+  font-size: 12px; display: grid; gap: 1px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.2);
+}
+.mbe-tooltip[hidden] { display: none; }
+.mbe-tooltip strong { font-size: 13px; }
+.mbe-tooltip span { opacity: .8; }
+
+/* ---------- detail panel ---------- */
+.mbe-detail {
+  position: absolute; top: 10px; right: 10px; bottom: 10px; width: min(360px, calc(100% - 20px)); z-index: 2;
+  background: var(--mbe-bg); border-radius: var(--mbe-radius); box-shadow: 0 8px 30px rgba(20,24,31,.18);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.mbe-detail[hidden] { display: none; }
+.mbe-detail-head { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--mbe-line); }
+.mbe-detail-head h3 { margin: 0; font-size: 16px; }
+.mbe-detail-head p { margin: 2px 0 0; font-size: 13px; }
+.mbe-icon-btn { border: 0; background: none; font-size: 22px; line-height: 1; padding: 0 4px; color: var(--mbe-muted); }
+.mbe-detail-body { overflow-y: auto; padding: 4px 16px 16px; }
+.mbe-system { padding: 12px 0; border-bottom: 1px solid var(--mbe-line); }
+.mbe-system:last-of-type { border-bottom: 0; }
+.mbe-system h4 { margin: 0 0 8px; font-size: 15px; line-height: 1.35; }
+.mbe-system h4 a { color: inherit; }
+.mbe-pi { margin: 2px 0 8px; font-size: 13px; color: var(--mbe-muted); }
+.mbe-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.mbe-pill {
+  font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.mbe-system .mbe-label { margin: 8px 0 4px; font-size: 11px; }
+.mbe-materials { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.mbe-sources { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; font-size: 12px; }
+.mbe-sources dt { color: var(--mbe-muted); }
+.mbe-sources dd { margin: 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.mbe-el-tag {
+  font-family: var(--mbe-mono); font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 4px;
+  background: var(--mbe-surface); border: 1px solid var(--mbe-line);
+}
+.mbe-el-tag.is-hit { background: var(--mbe-accent); border-color: var(--mbe-accent); color: #fff; }
+.mbe-el-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+
+/* ---------- table ---------- */
+.mbe-table-wrap { margin-top: 28px; overflow-x: auto; }
+.mbe-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mbe-table caption { caption-side: top; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mbe-muted); padding-bottom: 6px; }
+.mbe-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--mbe-muted); padding: 8px 10px; border-bottom: 1px solid var(--mbe-ink); }
+.mbe-table td { padding: 10px; border-bottom: 1px solid var(--mbe-line); vertical-align: top; }
+.mbe-table tr.is-placeholder td { color: var(--mbe-muted); }
+.mbe-table .mbe-pill { margin: 0 3px 3px 0; display: inline-block; }
+.mbe-linkbtn { background: none; border: 0; padding: 0; font-weight: 600; text-align: left; color: var(--mbe-accent) !important; }
+.mbe-linkbtn:hover { text-decoration: underline; }
+.mbe-weblink { color: var(--mbe-accent); font-size: 12px; white-space: nowrap; }
+.mbe-mono { font-family: var(--mbe-mono); font-size: 12px; word-spacing: 2px; }
+.mbe-muted { color: var(--mbe-muted); }
+.mbe-small { font-size: 12px; }
+.mbe-badge {
+  display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  border: 1px dashed currentColor; border-radius: 4px; padding: 0 4px; color: var(--mbe-muted); vertical-align: middle;
+}
+/* "Not reported" state for systems with no listed sources */
+.mbe-unreported {
+  display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 7px 10px;
+  font-size: 12px; color: var(--mbe-muted); background: var(--mbe-surface);
+  border: 1px dashed #c3cad3; border-radius: 6px;
+}
+.mbe-unreported::before {
+  content: "?"; flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px;
+  border: 1px solid currentColor; border-radius: 50%; font-size: 10px; font-weight: 700; line-height: 1;
+}
+.mbe-unreported-inline {
+  display: inline-flex; gap: 5px; margin: 0; padding: 1px 7px; border-radius: 999px;
+  font-family: var(--mbe-font); font-size: 11px; word-spacing: normal; white-space: nowrap;
+}
+.mbe-unreported-inline::before { width: 12px; height: 12px; font-size: 8px; }
+.mbe-empty { color: var(--mbe-muted); padding: 16px 10px; }
+.mbe-foot { margin-top: 20px; font-size: 13px; color: var(--mbe-muted); }
+.mbe-foot a { color: var(--mbe-accent); }
+.mbe-foot p { margin: 0 0 6px; font-size: inherit; }
+.mbe-source-note { padding-top: 12px; border-top: 1px solid var(--mbe-line); }
+.mbe-error { color: #b42318; }
