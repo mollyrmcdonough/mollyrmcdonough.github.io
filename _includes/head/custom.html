@@ -2,6 +2,35 @@
 
 <!-- start custom head snippets -->
 
+<script>
+  /* Light/dark mode. Runs before the page paints, so there is no flash of the wrong theme.
+     Uses the visitor's saved choice, otherwise follows their system setting. */
+  (function () {
+    var KEY = 'theme', root = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function saved() { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
+    function apply(t) {
+      root.setAttribute('data-theme', t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t === 'dark' ? '#1c1f22' : '#ffffff');
+      var sw = document.querySelector('.theme-switch');
+      if (sw) sw.setAttribute('aria-checked', String(t === 'dark'));
+    }
+    apply(saved() || (mq && mq.matches ? 'dark' : 'light'));
+    if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (!saved()) apply(e.matches ? 'dark' : 'light'); });
+    document.addEventListener('DOMContentLoaded', function () {
+      apply(root.getAttribute('data-theme'));
+      var sw = document.querySelector('.theme-switch');
+      if (!sw) return;
+      sw.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+      });
+    });
+  })();
+</script>
+
 {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
 
 <link rel="apple-touch-icon" sizes="57x57" href="{{ base_path }}/images/apple-touch-icon-57x57.png?v=M44lzPylqQ">

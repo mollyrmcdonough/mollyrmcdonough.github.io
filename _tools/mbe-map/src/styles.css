@@ -11,6 +11,10 @@
   --mbe-land: #ffffff;
   --mbe-land-line: #c9d2dd;
   --mbe-state-line: #dfe5ec;
+  --mbe-on-ink: #ffffff;    /* text on --mbe-ink fills (pressed chips, tooltip) */
+  --mbe-on-accent: #ffffff; /* text on --mbe-accent fills */
+  --mbe-marker: #ffffff;    /* marker halo and centre */
+  --mbe-marker-ink: var(--mbe-ink);
   --mbe-radius: 10px;
   --mbe-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mbe-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -65,7 +69,7 @@
   transition: background .15s, border-color .15s;
 }
 .mbe-chip:hover:not(:disabled) { border-color: #b9c1cc; }
-.mbe-chip[aria-pressed="true"] { background: var(--mbe-ink); color: #fff; border-color: var(--mbe-ink); }
+.mbe-chip[aria-pressed="true"] { background: var(--mbe-ink); color: var(--mbe-on-ink); border-color: var(--mbe-ink); }
 .mbe-chip:disabled { opacity: .4; cursor: default; }
 .mbe-swatch { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
 .mbe-chip-n { font-variant-numeric: tabular-nums; font-size: 11px; opacity: .65; }
@@ -87,7 +91,7 @@
   aspect-ratio: 1; border: 1px solid var(--mbe-line); background: var(--mbe-bg); border-radius: 6px;
   font-size: 13px; font-weight: 600; padding: 0;
 }
-.mbe-el[aria-pressed="true"] { background: var(--mbe-accent); border-color: var(--mbe-accent); color: #fff; }
+.mbe-el[aria-pressed="true"] { background: var(--mbe-accent); border-color: var(--mbe-accent); color: var(--mbe-on-accent); }
 .mbe-el:disabled { opacity: .3; cursor: default; }
 
 .mbe-clear {
@@ -100,7 +104,7 @@
 .mbe-toolbar button {
   padding: 6px 12px; border-radius: 8px; border: 1px solid var(--mbe-line); background: var(--mbe-bg); font-size: 14px;
 }
-.mbe-toolbar button[aria-pressed="true"] { background: var(--mbe-ink); color: #fff; border-color: var(--mbe-ink); }
+.mbe-toolbar button[aria-pressed="true"] { background: var(--mbe-ink); color: var(--mbe-on-ink); border-color: var(--mbe-ink); }
 .mbe-toolbar .mbe-ghost { border-style: dashed; }
 .mbe-toolbar-hint { margin-left: auto; font-size: 12px; color: var(--mbe-muted); }
 
@@ -116,16 +120,16 @@
 .mbe-lake { fill: var(--mbe-ocean); stroke: var(--mbe-land-line); stroke-width: .6; vector-effect: non-scaling-stroke; }
 
 .mbe-marker { cursor: pointer; outline: none; }
-.mbe-marker-halo { fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
-.mbe-marker-core { fill: #fff; }
-.mbe-marker-count { text-anchor: middle; font-size: 10px; font-weight: 700; fill: var(--mbe-ink); pointer-events: none; }
+.mbe-marker-halo { fill: var(--mbe-marker); filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+.mbe-marker-core { fill: var(--mbe-marker); }
+.mbe-marker-count { text-anchor: middle; font-size: 10px; font-weight: 700; fill: var(--mbe-marker-ink); pointer-events: none; }
 .mbe-marker:hover .mbe-marker-halo, .mbe-marker:focus-visible .mbe-marker-halo { fill: var(--mbe-ink); }
 .mbe-marker.is-selected .mbe-marker-halo { fill: var(--mbe-accent); }
 .mbe-marker.is-placeholder { opacity: .55; }
 
 .mbe-tooltip {
   position: absolute; transform: translate(-50%, -100%); pointer-events: none; z-index: 3;
-  background: var(--mbe-ink); color: #fff; border-radius: 8px; padding: 7px 10px;
+  background: var(--mbe-ink); color: var(--mbe-on-ink); border-radius: 8px; padding: 7px 10px;
   font-size: 12px; display: grid; gap: 1px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.2);
 }
 .mbe-tooltip[hidden] { display: none; }
@@ -164,7 +168,7 @@
   font-family: var(--mbe-mono); font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 4px;
   background: var(--mbe-surface); border: 1px solid var(--mbe-line);
 }
-.mbe-el-tag.is-hit { background: var(--mbe-accent); border-color: var(--mbe-accent); color: #fff; }
+.mbe-el-tag.is-hit { background: var(--mbe-accent); border-color: var(--mbe-accent); color: var(--mbe-on-accent); }
 .mbe-el-tags { display: flex; flex-wrap: wrap; gap: 3px; }
 
 /* ---------- table ---------- */
@@ -212,3 +216,27 @@
 .mbe-foot p { margin: 0 0 6px; font-size: inherit; }
 .mbe-source-note { padding-top: 12px; border-top: 1px solid var(--mbe-line); }
 .mbe-error { color: #b42318; }
+
+/* ---------- dark mode (site switch sets <html data-theme="dark">) ---------- */
+:root[data-theme="dark"] .mbe-map {
+  color-scheme: dark;
+  --mbe-bg: #1c1f22;
+  --mbe-surface: #24282c;
+  --mbe-ink: #e6e9eb;
+  --mbe-muted: #a3aab0;
+  --mbe-line: #3a4045;
+  --mbe-accent: #6cc0d8;
+  --mbe-on-ink: #1c1f22;
+  --mbe-on-accent: #10181c;
+  --mbe-ocean: #17212b;
+  --mbe-land: #2a2f34;
+  --mbe-land-line: #4a5157;
+  --mbe-state-line: #3a4045;
+  --mbe-marker: #f2f4f5;      /* keep markers light so the class colours stay readable */
+  --mbe-marker-ink: #14181f;
+}
+:root[data-theme="dark"] .mbe-chip:hover:not(:disabled) { border-color: #5a6268; }
+:root[data-theme="dark"] .mbe-pt-empty { border-color: #2c3135; }
+:root[data-theme="dark"] .mbe-detail { box-shadow: 0 8px 30px rgba(0,0,0,.55); }
+:root[data-theme="dark"] .mbe-error { color: #f97066; }
+:root[data-theme="dark"] .mbe-unreported { border-color: #4a5157; }

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   DARK MODE
+   Active when <html data-theme="dark">. The attribute is set before the page
+   paints by the script in _includes/head/custom.html (saved choice, else the
+   visitor's system setting) and toggled by the switch in the masthead.
+
+   Rules sit inside :where(), so each override has the same specificity as the
+   theme rule it replaces and wins only because this file is imported last.
+   ========================================================================== */
+
+$dm-bg            : #1c1f22;
+$dm-surface       : #24282c;   // footer, code, table heads, dropdowns
+$dm-surface-2     : #2c3135;   // hover
+$dm-text          : #d5d9dc;
+$dm-muted         : #9aa2a8;
+$dm-border        : #33393e;
+$dm-border-strong : #4a5258;
+$dm-link          : #6cc0d8;   // site link teal ($info-color), lifted for contrast on dark
+$dm-link-hover    : #9ad4e5;
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: $dm-bg;
+}
+
+:where(html[data-theme="dark"]) {
+  body { color: $dm-text; }
+
+  a { color: $dm-link; }
+  a:hover { color: $dm-link-hover; }
+
+  hr { border-top-color: $dm-border; }
+
+  /* Code */
+  code, a > code, li > code, figcaption > code, td > code,
+  div.highlighter-rouge, figure.highlight {
+    background: $dm-surface;
+    border-color: $dm-border;
+    color: $dm-text;
+  }
+
+  figcaption { color: $dm-muted; }
+  figcaption a { border-bottom-color: $dm-border-strong; }
+  figcaption a:hover { color: $dm-text; border-bottom-color: $dm-text; }
+
+  /* Masthead and navigation */
+  .masthead { background: $dm-bg; border-bottom-color: $dm-border; }
+  .greedy-nav { background: $dm-bg; }
+  .greedy-nav a { color: $dm-muted; }
+  .greedy-nav a:hover { color: $dm-text; }
+  .greedy-nav .visible-links a:before { background: $dm-link; }
+  .greedy-nav .hidden-links {
+    background: $dm-surface;
+    border-color: $dm-border;
+    box-shadow: 0 0 10px rgba(#000, 0.6);
+  }
+  .greedy-nav .hidden-links li { border-bottom-color: $dm-border; }
+  .greedy-nav .hidden-links a:hover { color: $dm-text; background: $dm-surface-2; }
+
+  .pagination a, .pagination--pager { border-color: $dm-border-strong; color: $dm-muted; }
+
+  .toc { background-color: $dm-surface; border-color: $dm-border; color: $dm-muted; }
+  .toc a { color: $dm-muted; border-bottom-color: $dm-border; }
+  .toc a:hover { color: $dm-text; background: $dm-surface-2; }
+
+  /* Page */
+  .page__content h2 { border-bottom-color: $dm-border; }
+  .page__meta, .archive__subtitle, .footnote, .footnotes, a.reversefootnote { color: $dm-muted; }
+  .archive__subtitle { border-bottom-color: $dm-border; }
+  .page__related, .page__comments-title { border-top-color: $dm-border; }
+  .page__comments-form { background: $dm-surface; }
+
+  /* Tables */
+  table { border-color: $dm-border-strong; }
+  thead { background-color: $dm-surface; border-bottom-color: $dm-border-strong; }
+  th, td { border-color: $dm-border-strong; }
+
+  /* Notices and buttons */
+  .notice, .notice--primary, .notice--info, .notice--warning, .notice--success, .notice--danger {
+    background-color: $dm-surface;
+  }
+  .btn--inverse { background-color: $dm-surface; }
+
+  /* Forms */
+  input, textarea, select {
+    color: $dm-text;
+    background-color: $dm-surface;
+    border-color: $dm-border-strong;
+  }
+  label, legend { color: $dm-text; }
+
+  /* Sidebar */
+  .author__avatar img { border-color: $dm-border; }
+  .author__urls {
+    background: $dm-surface;
+    border-color: $dm-border;
+    box-shadow: 0 0 10px rgba(#000, 0.6);
+
+    // On wide screens it's a plain list in the sidebar, not a dropdown (same reset as _sidebar.scss)
+    @include breakpoint($large) {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* Brand icons that are black in the light theme */
+  .social-icons .fa,
+  .social-icons .fa-github,
+  .social-icons .fa-github-alt,
+  .social-icons .fa-github-square { color: $dm-text; }
+
+  /* Footer */
+  .page__footer {
+    color: $dm-muted;
+    background-color: $dm-surface;
+    border-top-color: $dm-border;
+  }
+  .page__footer .fal { color: $dm-muted; }
+
+  .skip-link:focus, .screen-reader-shortcut:focus { background: $dm-surface; }
+
+  ::selection { color: $dm-bg; background: $dm-text; }
+}
+
+/* ---------- light/dark switch (in the masthead) ---------- */
+.masthead__menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  > nav { flex: 1 1 auto; min-width: 0; }
+}
+
+.theme-switch {
+  flex: none;
+  position: relative;
+  width: 3.25rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid $light-gray;
+  border-radius: 999px;
+  background: $lighter-gray;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:focus-visible { outline: 2px solid #357085; outline-offset: 2px; }
+
+  .theme-switch__icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .theme-switch__icon--sun { left: 0.45rem; color: #b26b00; }
+  .theme-switch__icon--moon { right: 0.45rem; color: $gray; }
+
+  .theme-switch__knob {
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(#000, 0.3);
+    transform: translateX(1.5rem); /* light: knob covers the moon, sun shows */
+    transition: transform 0.2s;
+  }
+
+  &[aria-checked="true"] {
+    background: $dm-surface-2;
+    border-color: $dm-border-strong;
+
+    .theme-switch__icon--moon { color: $dm-link-hover; }
+    .theme-switch__knob { transform: translateX(0); background: $dm-text; } /* dark: knob covers the sun */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, .theme-switch__knob { transition: none; }
+  }
+}
