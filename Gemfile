@@ -16,7 +16,19 @@ gem "github-pages", group: :jekyll_plugins
 
 # gem "jekyll"
 
-gem "wdm", "~> 0.1.0" if Gem.win_platform?
+if Gem.win_platform?
+  gem "wdm", ">= 0.1.0"
+  # Ruby on Windows has no timezone database of its own.
+  gem "tzinfo-data"
+
+  # Some Windows Ruby installs ship without a CA bundle, so the GitHub metadata
+  # plugin's HTTPS calls fail. Fall back to the bundle that comes with Git for Windows.
+  require "openssl"
+  unless ENV["SSL_CERT_FILE"] || File.exist?(OpenSSL::X509::DEFAULT_CERT_FILE)
+    git_bundle = "C:/Program Files/Git/usr/ssl/certs/ca-bundle.crt"
+    ENV["SSL_CERT_FILE"] = git_bundle if File.exist?(git_bundle)
+  end
+end
 
 # If you have any plugins, put them here!
 group :jekyll_plugins do
