@@ -11,7 +11,18 @@ Gemfile.lock
 node_modules
 package-lock.json
 
-# MBE map component (_incoming/mbe-map): keep build output and fake demo data out of
-# this public repo. The site uses the built copy in assets/js/mbe-map.js.
-_incoming/mbe-map/dist/
-_incoming/mbe-map/scripts/placeholders.json
+# Jekyll caches
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Interactive tools (_tools/<name>/): source only. Each tool builds to its own dist/,
+# and the site serves the copies in assets/js and assets/css.
+_tools/*/dist/
+# Fake demo data for the MBE map; never publish it.
+_tools/mbe-map/scripts/placeholders.json

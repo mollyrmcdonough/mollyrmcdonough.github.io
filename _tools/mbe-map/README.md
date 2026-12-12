@@ -54,6 +54,7 @@ dist/preview.html           standalone preview with everything inlined
 npm install
 npm run typecheck
 npm run build        # -> dist/mbe-map.js and dist/preview.html
+npm run site         # typecheck + build, then copy dist/mbe-map.js to ../../assets/js/
 ```
 
 Copy `dist/mbe-map.js`, `src/styles.css` and `public/data/*` to your site, then paste the `<section class="mbe-map" data-mbe-map …>` block from `index.html` into your page, setting `data-src`, `data-world-topo` and `data-us-topo` to wherever you put the JSON files. If you already use Vite, Astro, Next or a similar framework, you can import `src/main.ts` directly; it's plain TypeScript with no framework dependency.

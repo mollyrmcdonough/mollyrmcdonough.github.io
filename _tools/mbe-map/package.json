@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "typecheck": "tsc -p .",
-    "build": "node scripts/build-preview.mjs"
+    "build": "node scripts/build-preview.mjs",
+    "site": "npm run typecheck && npm run build && node -e \"require('fs').copyFileSync('dist/mbe-map.js','../../assets/js/mbe-map.js')\""
   },
   "keywords": [],
   "author": "",
